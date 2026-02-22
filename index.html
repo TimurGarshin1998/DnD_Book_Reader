@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>D&D Book Reader</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="controls">
+      <label class="btn">
+        Загрузить текст (.txt/.md)
+        <input id="textFile" type="file" accept=".txt,.md,text/plain" hidden />
+      </label>
+
+      <label class="btn">
+        Загрузить картинки (можно несколько)
+        <input id="imgFiles" type="file" accept="image/*" multiple hidden />
+      </label>
+
+      <select id="fontSelect" class="select">
+        <option value="preciosaval">Preciosa Valeria</option>
+        <option value="preciosareg">Preciosa</option>
+      </select>
+
+      <button id="repaginateBtn" class="btn secondary">Пересобрать</button>
+    </div>
+    <button id="exportBtn" class="btn">Экспорт HTML</button>
+    <button id="exportPdfBtn" class="btn">Экспорт PDF</button>
+
+    <div class="nav">
+      <button id="prevBtn" class="btn">◀</button>
+      <div id="pageInfo" class="pageinfo">—</div>
+      <button id="nextBtn" class="btn">▶</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="spread" id="spread">
+      <!-- Левая страница -->
+      <section class="page page-left">
+        <div class="page-content" id="leftPage"></div>
+      </section>
+
+      <!-- Правая страница -->
+      <section class="page page-right">
+        <div class="page-content" id="rightPage"></div>
+      </section>
+    </div>
+
+    <!-- скрытый шаблон для измерений пагинации -->
+    <div class="measure-layer" aria-hidden="true">
+      <section class="page">
+        <div class="page-content" id="measureBox"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hint">
+    <div>
+      Картинки вставляй в тексте так:
+      <code>[[img:filename.png]]</code>
+      (имя должно совпадать с загруженным файлом).
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

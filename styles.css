@@ -1,0 +1,188 @@
+/* Шрифты: подключаются локально из repo */
+@font-face {
+  font-family: "Preciosa Valeria";
+  src: url("./assets/fonts/Preciosa%20Valeria.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Preciosa";
+  src: url("./assets/fonts/Preciosa.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root{
+  --paper-w: 980px;        /* ширина разворота */
+  --paper-h: 640px;        /* высота разворота */
+  --page-padding-top: 90px;
+  --page-padding-side: 90px;
+  --page-padding-bottom: 70px;
+
+  --text-color: #2b1e13;
+  --ui-bg: #141414;
+  --ui-fg: #f2f2f2;
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin:0;
+  background:#0f0f0f;
+  color: var(--ui-fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.topbar{
+  display:flex;
+  gap:12px;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 14px;
+  background: var(--ui-bg);
+  position: sticky;
+  top:0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.controls, .nav{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: var(--ui-fg);
+  cursor:pointer;
+  user-select:none;
+}
+.btn:hover{ background: rgba(255,255,255,0.09); }
+.btn.secondary{
+  background: rgba(255,255,255,0.03);
+}
+
+.select{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: var(--ui-fg);
+}
+
+.pageinfo{
+  min-width: 120px;
+  text-align:center;
+  opacity: 0.9;
+}
+
+.stage{
+  padding: 18px 12px 10px;
+  display:flex;
+  justify-content:center;
+}
+
+.spread{
+  width: var(--paper-w);
+  height: var(--paper-h);
+  position: relative;
+  background-image: url("./assets/book-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+}
+
+/* Две страницы поверх фона */
+/*.page{
+  position:absolute;
+  top:0; bottom:0;
+  width: 50%;
+  padding:
+    var(--page-padding-top)
+    var(--page-padding-side)
+    var(--page-padding-bottom);
+}
+    */
+
+.page{
+  position:absolute;
+  top:0; bottom:0;
+  width: 50%;
+}
+
+/* Левая страница */
+.page-left{
+  left:0;
+  padding:
+    var(--page-padding-top)
+    calc(var(--page-padding-side) + 15px)   /* внешний край */
+    var(--page-padding-bottom)
+    calc(var(--page-padding-side) + 25px);  /* центр книги */
+}
+
+/* Правая страница */
+.page-right{
+  right:0;
+  padding:
+    var(--page-padding-top)
+    calc(var(--page-padding-side) + 25px)   /* центр книги */
+    var(--page-padding-bottom)
+    calc(var(--page-padding-side) + 15px);  /* внешний край */
+}
+
+.page-left{ left:0; }
+.page-right{ right:0; }
+
+.page-content{
+  height: 100%;
+  overflow: hidden;  /* важно для измерений */
+  color: var(--text-color);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: 0.2px;
+  font-family: "Preciosa Valeria", serif;
+  text-rendering: optimizeLegibility;
+}
+
+.page-content p{
+  margin: 0 0 10px;
+}
+
+.page-content img{
+  max-width: 100%;
+  height: auto;
+  display:block;
+  margin: 10px auto;
+  border-radius: 6px;
+}
+
+/* Скрытый слой измерения пагинации */
+.measure-layer{
+  position: absolute;
+  left: -99999px;
+  top: -99999px;
+  width: var(--paper-w);
+  height: var(--paper-h);
+  pointer-events:none;
+  opacity:0;
+}
+
+.hint{
+  padding: 10px 14px 18px;
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  text-align:center;
+}
+.hint code{
+  background: rgba(255,255,255,0.08);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
